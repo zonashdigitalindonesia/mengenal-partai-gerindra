@@ -1,0 +1,517 @@
+<!DO
+CTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ebook Mengenal Partai Gerindra - ZDI Edu Series</title>
+    <style>
+        :root {
+            --primary: #b91c1c; /* Merah Bold/Patriotik */
+            --primary-hover: #991b1b;
+            --accent: #f59e0b; /* Emas/Amber khas logo Gerindra */
+            --accent-hover: #d97706;
+            --bg-light: #fef2f2; /* Soft merah sangat muda */
+            --bg-card: #ffffff;
+            --text-dark: #1c1917;
+            --text-muted: #78716c;
+            --border: #fee2e2;
+            --whatsapp-color: #25d366;
+            --whatsapp-hover: #20ba5a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header / Navbar */
+        header {
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+            background: #fff;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0 60px 0;
+            background: radial-gradient(circle at 90% 10%, rgba(185, 28, 28, 0.05) 0%, rgba(254, 242, 242, 1) 70%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        .hero-tag {
+            background-color: rgba(185, 28, 28, 0.1);
+            color: var(--primary);
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        /* Buttons styling */
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .btn-group {
+                justify-content: center;
+            }
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary);
+            color: #fff;
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 14px rgba(185, 28, 28, 0.4);
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(153, 27, 27, 0.5);
+        }
+
+        .secondary-button {
+            display: inline-block;
+            background-color: transparent;
+            color: var(--primary);
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 2px solid var(--primary);
+        }
+
+        .secondary-button:hover {
+            background-color: rgba(185, 28, 28, 0.05);
+        }
+
+        /* Tombol Hubungi WhatsApp di halaman */
+        .wa-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--whatsapp-color);
+            color: #fff;
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3);
+        }
+
+        .wa-button:hover {
+            background-color: var(--whatsapp-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        /* 3D Image Book Mockup */
+        .book-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+        }
+
+        .book-cover-img {
+            width: 280px;
+            height: auto;
+            border-radius: 4px 12px 12px 4px;
+            box-shadow: -12px 15px 25px rgba(0, 0, 0, 0.25), 
+                        1px 1px 2px rgba(255, 255, 255, 0.2) inset;
+            transform: rotateY(-18deg) rotateX(6deg);
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+            background-color: #fff;
+        }
+
+        .book-cover-img:hover {
+            transform: rotateY(-8deg) rotateX(3deg);
+            box-shadow: -15px 20px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Flipbook Preview Section */
+        .preview-section {
+            padding: 80px 0;
+            background-color: #fff;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .section-desc {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+        }
+
+        .flipbook-wrapper {
+            background-color: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px;
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+            box-shadow: 0 10px 30px rgba(185, 28, 28, 0.05);
+            overflow: hidden;
+        }
+
+        /* Iframe Responsive Container */
+        .iframe-container {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+        }
+
+        .iframe-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            border-radius: 8px;
+        }
+
+        /* Features/Benefits Section */
+        .features {
+            padding: 80px 0;
+            background-color: var(--bg-light);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(185, 28, 28, 0.08);
+        }
+
+        .feature-icon {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .feature-card h3 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Final CTA Banner */
+        .final-cta {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+            color: #fff;
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .final-cta p {
+            font-size: 1.15rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+        }
+
+        .final-cta .cta-button {
+            background-color: var(--accent);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        .final-cta .cta-button:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .final-cta .wa-button {
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Floating WhatsApp Button */
+        .floating-wa {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--whatsapp-color);
+            color: white;
+            border-radius: 50px;
+            padding: 12px 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .floating-wa:hover {
+            background-color: var(--whatsapp-hover);
+            transform: translateY(-5px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+        }
+
+        .floating-wa svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        @media (max-width: 480px) {
+            .floating-wa {
+                padding: 12px;
+                bottom: 20px;
+                right: 20px;
+            }
+            .floating-wa span {
+                display: none; /* Hanya tampilkan logo di HP agar tidak sempit */
+            }
+        }
+
+        /* Footer */
+        footer {
+            background-color: #111;
+            color: #888;
+            padding: 40px 0;
+            font-size: 0.9rem;
+            text-align: center;
+            border-top: 1px solid #222;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header style="padding: 0; background: #fff; border-bottom: 1px solid var(--border); overflow: hidden;">
+        <div class="container nav-container" style="display: flex; align-items: center; height: 110px;">
+            <a href="#" class="logo" style="display: flex; align-items: center; height: 100%; overflow: hidden;">
+                <!-- Menggunakan margin-top dan margin-bottom negatif untuk memotong ruang putih bawaan gambar -->
+                <img src="Logo ZDI.png" alt="Zonash Digital Indonesia" style="height: 140px; width: auto; object-fit: contain; margin-top: -30px; margin-bottom: -30px; display: block;" onerror="this.style.display='none'; document.getElementById('text-logo').style.display='flex';">
+                
+                <!-- LOGO TEKS CADANGAN -->
+                <span id="text-logo" style="display: none; align-items: center; gap: 8px; font-weight: 800; font-size: 1.3rem; color: #1e3a8a;">
+                    <span style="color: #b91c1c;">ZDI</span> ZONASH DIGITAL INDONESIA
+                </span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <span class="hero-tag">📚 Seri Edukasi Politik Indonesia</span>
+                <h1>Mengenal Lebih Dekat Partai Gerindra</h1>
+                <p>Temukan sejarah lahir, nilai-nilai perjuangan, perjalanan politik, hingga kontribusi nyata salah satu partai terbesar di Indonesia dalam format ringkas, informatif, dan mudah dipahami.</p>
+                <div class="btn-group">
+                    <a href="https://zonashdigitalindonesia.github.io/payment/" class="cta-button">Beli Ebook Sekarang</a>
+                    <!-- LINK WHATSAPP UPDATE -->
+                    <a href="https://wa.me/6281393594739?text=Halo%20Admin%20ZDI,%20saya%20ingin%20tanya%20mengenai%20Ebook%20Mengenal%20Partai%20Gerindra" target="_blank" class="wa-button">
+                        <svg style="width:20px;height:20px;fill:white;" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.66.986 3.291 1.478 4.872 1.479 5.488 0 9.954-4.449 9.957-9.925.002-2.652-1.03-5.145-2.905-7.022C16.794 1.808 14.305.775 11.663.775 6.18.775 1.71 5.223 1.708 10.702c-.001 1.639.432 3.238 1.255 4.673l-.993 3.627 3.738-.978l-.05.027zm12.39-4.733c-.305-.153-1.802-.889-2.083-.99-.281-.101-.485-.153-.688.152-.204.305-.788.99-.966 1.194-.178.203-.356.228-.661.076-.305-.153-1.288-.475-2.454-1.516-.908-.81-1.52-1.81-1.698-2.115-.178-.305-.019-.47.133-.621.137-.137.305-.356.458-.533.153-.178.204-.305.305-.508.102-.203.051-.381-.025-.533-.076-.153-.688-1.657-.942-2.27-.247-.592-.5-.51-.689-.519-.178-.009-.382-.01-.585-.01-.204 0-.534.076-.814.381-.28.305-1.069 1.042-1.069 2.54 0 1.499 1.093 2.947 1.246 3.15 1.524 2.032 2.3 3.002 3.642 3.516.402.154.793.245 1.144.356.55.174 1.053.15 1.448.09.44-.067 1.353-.553 1.543-1.085.19-.533.19-1.042.133-1.137-.058-.095-.215-.153-.52-.305z"/></svg>
+                        <span>Tanya Admin</span>
+                    </a>
+                </div>
+            </div>
+            <div class="book-container">
+                <!-- Gambar Cover Asli -->
+                <img src="cover.png" alt="Cover Buku Mengenal Partai Gerindra" class="book-cover-img" onerror="this.src='image_5d54df.png';">
+            </div>
+        </div>
+    </section>
+
+    <!-- Flipbook Preview Section -->
+    <section id="preview" class="preview-section">
+        <div class="container">
+            <h2 class="section-title">Baca Preview Flipbook</h2>
+            <p class="section-desc">Buka dan balik halaman contoh di bawah ini secara interaktif sebelum Anda membeli versi lengkapnya!</p>
+            
+            <div class="flipbook-wrapper">
+                <div class="iframe-container">
+                    <!-- LINK HEYZINE ANDA -->
+                    <iframe src="https://heyzine.com/flip-book/292db52fae.html" allowfullscreen="true" scrolling="no"></iframe>
+                </div>
+            </div>
+
+            <div>
+                <p style="margin-bottom: 20px; font-weight: 600; color: var(--text-dark);">Tertarik membaca kelanjutan kisah perjuangannya secara lengkap?</p>
+                <div class="btn-group" style="justify-content: center;">
+                    <a href="https://zonashdigitalindonesia.github.io/payment/" class="cta-button">Miliki Ebook Selengkapnya</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features / Benefits -->
+    <section class="features">
+        <div class="container">
+            <div style="text-align: center;">
+                <h2 class="section-title">Materi Utama di Dalam Ebook</h2>
+                <p class="section-desc">Ebook ini disusun secara objektif dan mendalam untuk menyajikan informasi yang berbobot.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">📜</span>
+                    <h3>Sejarah Lahir</h3>
+                    <p>Menelusuri awal mula terbentuknya Partai Gerindra dan latar belakang pendiriannya.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🤝</span>
+                    <h3>Nilai Perjuangan</h3>
+                    <p>Memahami ideologi, visi, misi, serta manifestasi perjuangan partai untuk bangsa.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">📈</span>
+                    <h3>Perjalanan Politik</h3>
+                    <p>Peta sejarah perjalanan kontestasi pemilu hingga menjadi salah satu pilar demokrasi utama.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">👥</span>
+                    <h3>Kontribusi Nyata</h3>
+                    <p>Melihat kiprah, kebijakan, dan andil nyata Gerindra dalam membangun Indonesia Raya.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Banner -->
+    <section class="final-cta">
+        <div class="container">
+            <h2>Perkaya Wawasan Politik Anda Hari Ini</h2>
+            <p>Dapatkan akses penuh ke Ebook "Mengenal Partai Gerindra" dari ZDI Edu Series sekarang juga.</p>
+            <div class="btn-group" style="justify-content: center;">
+                <a href="https://zonashdigitalindonesia.github.io/payment/" class="cta-button">Beli & Download Sekarang</a>
+                <!-- LINK WHATSAPP UPDATE -->
+                <a href="https://wa.me/6281393594739?text=Halo%20Admin%20ZDI,%20saya%20ingin%20tanya%20mengenai%20Ebook%20Mengenal%20Partai%20Gerindra" target="_blank" class="wa-button">
+                    <svg style="width:20px;height:20px;fill:white;" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.66.986 3.291 1.478 4.872 1.479 5.488 0 9.954-4.449 9.957-9.925.002-2.652-1.03-5.145-2.905-7.022C16.794 1.808 14.305.775 11.663.775 6.18.775 1.71 5.223 1.708 10.702c-.001 1.639.432 3.238 1.255 4.673l-.993 3.627 3.738-.978l-.05.027zm12.39-4.733c-.305-.153-1.802-.889-2.083-.99-.281-.101-.485-.153-.688.152-.204.305-.788.99-.966 1.194-.178.203-.356.228-.661.076-.305-.153-1.288-.475-2.454-1.516-.908-.81-1.52-1.81-1.698-2.115-.178-.305-.019-.47.133-.621.137-.137.305-.356.458-.533.153-.178.204-.305.305-.508.102-.203.051-.381-.025-.533-.076-.153-.688-1.657-.942-2.27-.247-.592-.5-.51-.689-.519-.178-.009-.382-.01-.585-.01-.204 0-.534.076-.814.381-.28.305-1.069 1.042-1.069 2.54 0 1.499 1.093 2.947 1.246 3.15 1.524 2.032 2.3 3.002 3.642 3.516.402.154.793.245 1.144.356.55.174 1.053.15 1.448.09.44-.067 1.353-.553 1.543-1.085.19-.533.19-1.042.133-1.137-.058-.095-.215-.153-.52-.305z"/></svg>
+                    <span>Tanya Admin</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp Button -->
+    <!-- LINK WHATSAPP UPDATE (FLOATING) -->
+    <a href="https://wa.me/6281393594739?text=Halo%20Admin%20ZDI,%20saya%20tertarik%20dengan%20Ebook%20Mengenal%20Partai%20Gerindra" target="_blank" class="floating-wa">
+        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.66.986 3.291 1.478 4.872 1.479 5.488 0 9.954-4.449 9.957-9.925.002-2.652-1.03-5.145-2.905-7.022C16.794 1.808 14.305.775 11.663.775 6.18.775 1.71 5.223 1.708 10.702c-.001 1.639.432 3.238 1.255 4.673l-.993 3.627 3.738-.978l-.05.027zm12.39-4.733c-.305-.153-1.802-.889-2.083-.99-.281-.101-.485-.153-.688.152-.204.305-.788.99-.966 1.194-.178.203-.356.228-.661.076-.305-.153-1.288-.475-2.454-1.516-.908-.81-1.52-1.81-1.698-2.115-.178-.305-.019-.47.133-.621.137-.137.305-.356.458-.533.153-.178.204-.305.305-.508.102-.203.051-.381-.025-.533-.076-.153-.688-1.657-.942-2.27-.247-.592-.5-.51-.689-.519-.178-.009-.382-.01-.585-.01-.204 0-.534.076-.814.381-.28.305-1.069 1.042-1.069 2.54 0 1.499 1.093 2.947 1.246 3.15 1.524 2.032 2.3 3.002 3.642 3.516.402.154.793.245 1.144.356.55.174 1.053.15 1.448.09.44-.067 1.353-.553 1.543-1.085.19-.533.19-1.042.133-1.137-.058-.095-.215-.153-.52-.305z"/></svg>
+        <span>Tanya Admin</span>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Zonash Digital Indonesia. Hak Cipta Dilindungi.</p>
+            <p style="font-size: 0.8rem; opacity: 0.6;">Solusi Digital, Hasil Maksimal.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
