@@ -8,15 +8,15 @@
         :root {
             --primary: #b91c1c; /* Merah Bold khas Gerindra */
             --primary-hover: #991b1b;
-            --accent: #22c55e; /* Hijau Terang untuk tombol GRATIS/Download */
-            --accent-hover: #16a34a;
+            --accent-download: #22c55e; /* Hijau Terang untuk Tombol Gratis */
+            --accent-download-hover: #16a34a;
+            --accent-edu: #1e3a8a; /* Biru Navy untuk Gerakan Edukasi */
+            --accent-edu-hover: #1e40af;
             --bg-light: #fef2f2; /* Soft merah sangat muda */
             --bg-card: #ffffff;
             --text-dark: #0f172a;
             --text-muted: #475569;
             --border: #fee2e2;
-            --whatsapp-color: #25d366;
-            --whatsapp-hover: #20ba5a;
         }
 
         * {
@@ -119,9 +119,10 @@
             }
         }
 
+        /* Tombol Download Gratis (Hijau) */
         .cta-button {
             display: inline-block;
-            background-color: var(--accent); /* Warna Hijau untuk Download */
+            background-color: var(--accent-download);
             color: #fff;
             padding: 16px 32px;
             border-radius: 8px;
@@ -135,17 +136,15 @@
         }
 
         .cta-button:hover {
-            background-color: var(--accent-hover);
+            background-color: var(--accent-download-hover);
             transform: translateY(-2px);
             box-shadow: 0 6px 20px rgba(22, 163, 74, 0.5);
         }
 
-        /* Tombol Hubungi WhatsApp */
-        .wa-button {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background-color: var(--whatsapp-color);
+        /* Tombol Dukung Gerakan (Biru Navy) */
+        .edu-button {
+            display: inline-block;
+            background-color: var(--accent-edu);
             color: #fff;
             padding: 16px 32px;
             border-radius: 8px;
@@ -153,13 +152,15 @@
             font-size: 1.1rem;
             text-decoration: none;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3);
+            box-shadow: 0 4px 14px rgba(30, 58, 138, 0.3);
+            border: none;
+            cursor: pointer;
         }
 
-        .wa-button:hover {
-            background-color: var(--whatsapp-hover);
+        .edu-button:hover {
+            background-color: var(--accent-edu-hover);
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+            box-shadow: 0 6px 20px rgba(30, 58, 138, 0.4);
         }
 
         /* 3D Image Book Mockup */
@@ -238,6 +239,22 @@
             border-radius: 8px;
         }
 
+        /* Misi Gerakan Card Section */
+        .misi-section {
+            padding: 50px 0;
+            background-color: #fff;
+        }
+
+        .misi-box {
+            background-color: var(--bg-light);
+            border: 2px dashed rgba(30, 58, 138, 0.2);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
         /* Features/Benefits Section */
         .features {
             padding: 80px 0;
@@ -304,17 +321,15 @@
             margin: 0 auto 40px auto;
         }
 
-        .final-cta .cta-button {
-            background-color: var(--accent);
-            color: #fff;
+        .final-cta .edu-button {
+            background-color: #ffffff;
+            color: var(--accent-edu);
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
         }
-        .final-cta .cta-button:hover {
-            background-color: var(--accent-hover);
-        }
-
-        .final-cta .wa-button {
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        
+        .final-cta .edu-button:hover {
+            background-color: #f8fafc;
+            color: var(--accent-edu-hover);
         }
 
         /* Floating WhatsApp Button */
@@ -322,7 +337,7 @@
             position: fixed;
             bottom: 30px;
             right: 30px;
-            background-color: var(--whatsapp-color);
+            background-color: #22c55e;
             color: white;
             border-radius: 50px;
             padding: 12px 24px;
@@ -337,7 +352,7 @@
         }
 
         .floating-wa:hover {
-            background-color: var(--whatsapp-hover);
+            background-color: #16a34a;
             transform: translateY(-5px);
             box-shadow: 0 6px 16px rgba(0,0,0,0.4);
         }
@@ -396,17 +411,28 @@
                 <h1>Mengenal Lebih Dekat Partai Gerindra</h1>
                 <p>Temukan sejarah lahir, nilai-nilai perjuangan, perjalanan politik, hingga kontribusi nyata salah satu partai terbesar di Indonesia dalam format ringkas, informatif, dan mudah dipahami.</p>
                 <div class="btn-group">
-                    <!-- download attribute memaksa browser untuk langsung mendownload file -->
+                    <!-- Tombol Download Gratis -->
                     <a href="ebook-gerindra.pdf" download class="cta-button">Download Ebook Gratis</a>
-                    <a href="https://wa.me/6281393594739?text=Halo%20Admin%20ZDI,%20saya%20ingin%20tanya%20mengenai%20Ebook%20Mengenal%20Partai%20Gerindra" target="_blank" class="wa-button">
-                        <svg style="width:20px;height:20px;fill:white;" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.66.986 3.291 1.478 4.872 1.479 5.488 0 9.954-4.449 9.957-9.925.002-2.652-1.03-5.145-2.905-7.022C16.794 1.808 14.305.775 11.663.775 6.18.775 1.71 5.223 1.708 10.702c-.001 1.639.432 3.238 1.255 4.673l-.993 3.627 3.738-.978l-.05.027zm12.39-4.733c-.305-.153-1.802-.889-2.083-.99-.281-.101-.485-.153-.688.152-.204.305-.788.99-.966 1.194-.178.203-.356.228-.661.076-.305-.153-1.288-.475-2.454-1.516-.908-.81-1.52-1.81-1.698-2.115-.178-.305-.019-.47.133-.621.137-.137.305-.356.458-.533.153-.178.204-.305.305-.508.102-.203.051-.381-.025-.533-.076-.153-.688-1.657-.942-2.27-.247-.592-.5-.51-.689-.519-.178-.009-.382-.01-.585-.01-.204 0-.534.076-.814.381-.28.305-1.069 1.042-1.069 2.54 0 1.499 1.093 2.947 1.246 3.15 1.524 2.032 2.3 3.002 3.642 3.516.402.154.793.245 1.144.356.55.174 1.053.15 1.448.09.44-.067 1.353-.553 1.543-1.085.19-.533.19-1.042.133-1.137-.058-.095-.215-.153-.52-.305z"/></svg>
-                        <span>Tanya Admin</span>
+                    
+                    <!-- Tombol Dukung Gerakan Edukasi -->
+                    <a href="https://zonashdigitalindonesia.github.io/beranda/payment/" class="edu-button">
+                        Dukung Gerakan Edukasi
                     </a>
                 </div>
             </div>
             <div class="book-container">
-                <!-- Cover Buku Gerindra -->
                 <img src="cover.png" alt="Cover Buku Mengenal Partai Gerindra" class="book-cover-img" onerror="this.src='image_5d54df.png';">
+            </div>
+        </div>
+    </section>
+
+    <!-- Misi Gerakan Section (Penjelas Kontribusi Sukarela) -->
+    <section class="misi-section">
+        <div class="container">
+            <div class="misi-box">
+                <p style="color: var(--text-muted); font-size: 1rem; line-height: 1.5;">
+                    <strong>Inisiatif ZDI Edu Series:</strong> Ebook ini bebas diunduh secara gratis. Namun, jika Anda merasa materi ini bermanfaat, Anda bisa ikut mendukung gerakan edukasi politik kami dengan memberikan kontribusi sukarela. Setiap dukungan Anda membantu kami meriset materi bermanfaat lainnya bagi masyarakat.
+                </p>
             </div>
         </div>
     </section>
@@ -419,7 +445,7 @@
             
             <div class="flipbook-wrapper">
                 <div class="iframe-container">
-                    <iframe src="https://heyzine.com/flip-book/292db52fae.html" allowfullscreen="true" scrolling="no"></iframe>
+                    <iframe src="https://heyzine.com/flip-book/9c26ca2912.html" allowfullscreen="true" scrolling="no"></iframe>
                 </div>
             </div>
 
@@ -427,6 +453,9 @@
                 <p style="margin-bottom: 20px; font-weight: 600; color: var(--text-dark);">Dapatkan wawasan politik lengkapnya sekarang secara gratis!</p>
                 <div class="btn-group" style="justify-content: center;">
                     <a href="ebook-gerindra.pdf" download class="cta-button">Download Ebook Gratis</a>
+                    <a href="https://zonashdigitalindonesia.github.io/beranda/payment/" class="edu-button">
+                        Dukung Gerakan Edukasi
+                    </a>
                 </div>
             </div>
         </div>
@@ -468,18 +497,18 @@
     <section class="final-cta">
         <div class="container">
             <h2>Unduh Sekarang, Pelajari Kapan Saja</h2>
-            <p>Dapatkan akses penuh e-book gratis "Mengenal Lebih Dekat Partai Gerindra" dari ZDI Edu Series langsung ke perangkat Anda.</p>
+            <p>Dapatkan akses penuh e-book gratis "Mengenal Lebih Dekat Partai Gerindra" dari ZDI Edu Series atau ikut dukung pergerakan literasi kami.</p>
             <div class="btn-group" style="justify-content: center;">
                 <a href="ebook-gerindra.pdf" download class="cta-button">Download Ebook Gratis</a>
-                <a href="https://wa.me/6281393594739?text=Halo%20Admin%20ZDI,%20saya%20ingin%20tanya%20mengenai%20Ebook%20Mengenal%20Partai%20Gerindra" target="_blank" class="wa-button">
-                    <svg style="width:20px;height:20px;fill:white;" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.66.986 3.291 1.478 4.872 1.479 5.488 0 9.954-4.449 9.957-9.925.002-2.652-1.03-5.145-2.905-7.022C16.794 1.808 14.305.775 11.663.775 6.18.775 1.71 5.223 1.708 10.702c-.001 1.639.432 3.238 1.255 4.673l-.993 3.627 3.738-.978l-.05.027zm12.39-4.733c-.305-.153-1.802-.889-2.083-.99-.281-.101-.485-.153-.688.152-.204.305-.788.99-.966 1.194-.178.203-.356.228-.661.076-.305-.153-1.288-.475-2.454-1.516-.908-.81-1.52-1.81-1.698-2.115-.178-.305-.019-.47.133-.621.137-.137.305-.356.458-.533.153-.178.204-.305.305-.508.102-.203.051-.381-.025-.533-.076-.153-.688-1.657-.942-2.27-.247-.592-.5-.51-.689-.519-.178-.009-.382-.01-.585-.01-.204 0-.534.076-.814.381-.28.305-1.069 1.042-1.069 2.54 0 1.499 1.093 2.947 1.246 3.15 1.524 2.032 2.3 3.002 3.642 3.516.402.154.793.245 1.144.356.55.174 1.053.15 1.448.09.44-.067 1.353-.553 1.543-1.085.19-.533.19-1.042.133-1.137-.058-.095-.215-.153-.52-.305z"/></svg>
-                <span>Tanya Admin</span>
-            </a>
+                <a href="https://zonashdigitalindonesia.github.io/beranda/payment/" class="edu-button">
+                    Dukung Gerakan Edukasi
+                </a>
+            </div>
         </div>
     </section>
 
-    <!-- Floating WhatsApp Button -->
-    <a href="https://wa.me/6281393594739?text=Halo%20Admin%20ZDI,%20saya%20tertarik%20dengan%20Ebook%20Mengenal%20Partai%20Gerindra" target="_blank" class="floating-wa">
+    <!-- Floating WhatsApp Button (Pojok Kanan Bawah - Tanya Admin) -->
+    <a href="https://wa.me/6281393594739?text=Halo%20Admin%20ZDI,%20saya%20ingin%20bertanya%20mengenai%20Ebook%20Gerindra" target="_blank" class="floating-wa">
         <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.66.986 3.291 1.478 4.872 1.479 5.488 0 9.954-4.449 9.957-9.925.002-2.652-1.03-5.145-2.905-7.022C16.794 1.808 14.305.775 11.663.775 6.18.775 1.71 5.223 1.708 10.702c-.001 1.639.432 3.238 1.255 4.673l-.993 3.627 3.738-.978l-.05.027zm12.39-4.733c-.305-.153-1.802-.889-2.083-.99-.281-.101-.485-.153-.688.152-.204.305-.788.99-.966 1.194-.178.203-.356.228-.661.076-.305-.153-1.288-.475-2.454-1.516-.908-.81-1.52-1.81-1.698-2.115-.178-.305-.019-.47.133-.621.137-.137.305-.356.458-.533.153-.178.204-.305.305-.508.102-.203.051-.381-.025-.533-.076-.153-.688-1.657-.942-2.27-.247-.592-.5-.51-.689-.519-.178-.009-.382-.01-.585-.01-.204 0-.534.076-.814.381-.28.305-1.069 1.042-1.069 2.54 0 1.499 1.093 2.947 1.246 3.15 1.524 2.032 2.3 3.002 3.642 3.516.402.154.793.245 1.144.356.55.174 1.053.15 1.448.09.44-.067 1.353-.553 1.543-1.085.19-.533.19-1.042.133-1.137-.058-.095-.215-.153-.52-.305z"/></svg>
         <span>Tanya Admin</span>
     </a>
